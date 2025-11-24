@@ -1,0 +1,12 @@
+[0m[0m
+[0m[4mC:\Trae示例文件\Task 3\taipy\frontend\taipy-gui\src\components\pages\MonitoringPanel.tsx[24m[0m
+[0m   [2m20:10[22m   [31merror[39m  'PageContext' is defined but never used              [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m   [2m21:10[22m   [31merror[39m  'createPartialAction' is defined but never used      [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m   [2m24:10[22m   [31merror[39m  'getRegisteredComponents' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m   [2m25:10[22m   [31merror[39m  'parseJSX' is defined but never used                 [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m   [2m27:84[22m   [31merror[39m  'LineChart' is defined but never used                [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m   [2m27:95[22m   [31merror[39m  'Line' is defined but never used                     [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m  [2m216:121[22m  [31merror[39m  Unexpected any. Specify a different type             [2m@typescript-eslint/no-explicit-any[22m[0m
+[0m[0m
+[0m[31m[1m✖ 7 problems (7 errors, 0 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m

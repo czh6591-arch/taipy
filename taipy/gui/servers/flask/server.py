@@ -311,6 +311,10 @@ class _FlaskServer(_Server):
         extension_bp.add_url_rule(f"/{Gui._EXTENSION_ROOT}/<path:path>", view_func=gui._serve_extension)
         flask_blueprint.append(extension_bp)
 
+        # server URL for monitoring panel
+        from ...routes.monitoring import monitoring_bp
+        flask_blueprint.append(monitoring_bp)
+
         flask_blueprint.append(
             self._get_default_handler(
                 static_folder=gui._get_webapp_path(),
