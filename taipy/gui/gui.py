@@ -59,6 +59,7 @@ from .data.data_format import _DataFormat
 from .data.data_scope import _DataScopes
 from .extension.library import Element, ElementLibrary
 from .page import Page
+from .pages.monitoring_panel import monitoring_panel
 from .partial import Partial
 from .servers import (
     _Server,
@@ -463,6 +464,8 @@ class Gui:
         if libraries is not None:
             for library in libraries:
                 Gui.add_library(library)
+        # 添加监控面板页面
+        self.add_page(name="monitoring", page=monitoring_panel)
 
     def __load_scripts(self, script_paths: t.Union[str, Path, t.List[t.Union[str, Path]], None]):
         if script_paths is None:

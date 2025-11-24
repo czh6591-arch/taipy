@@ -44,6 +44,7 @@ import TaipyNotification from "./Taipy/Notification";
 import GuiDownload from "./Taipy/GuiDownload";
 import MainPage from "./pages/MainPage";
 import TaipyRendered from "./pages/TaipyRendered";
+import MonitoringPanel from "./pages/MonitoringPanel";
 import NotFound404 from "./pages/NotFound404";
 import { useLocalStorageWithEvent } from "../hooks";
 
@@ -161,6 +162,11 @@ const Router = () => {
                                                                     path="*"
                                                                     key="NotFound"
                                                                     element={<NotFound404 />}
+                                                                />
+                                                                <Route
+                                                                    path="monitoring"
+                                                                    key="Monitoring"
+                                                                    element={<MonitoringPanel />}
                                                                 />
                                                             </Route>
                                                         </Routes>
