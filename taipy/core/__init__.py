@@ -44,6 +44,7 @@ in the following section on [Function](#functions). In particular, the most used
 """
 
 from ._init import *
+from .taipy import pause_scenario, resume_scenario
 from ._init_version import _read_version
 from .common.mongo_default_document import MongoDefaultDocument
 from .data.data_node_id import Edit

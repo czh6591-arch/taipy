@@ -414,6 +414,34 @@ class Scenario(_Entity, Submittable, _Labeled):
 
         return _ScenarioManagerFactory._build_manager()._submit(self, callbacks, force, wait, timeout, **properties)
 
+    def pause(self) -> None:
+        """Pause the execution of this scenario.
+
+        All the running `Job^`s of the scenario will be paused.
+        """
+        from ..job._job_manager_factory import _JobManagerFactory
+        from ..job.status import Status
+
+        job_manager = _JobManagerFactory._build_manager()
+        for job in job_manager._get_all():
+            if job.submit_entity_id == self.id and job.status == Status.RUNNING:
+                job.paused()
+                job_manager._update(job)
+
+    def resume(self) -> None:
+        """Resume the execution of this scenario.
+
+        All the paused `Job^`s of the scenario will be resumed.
+        """
+        from ..job._job_manager_factory import _JobManagerFactory
+        from ..job.status import Status
+
+        job_manager = _JobManagerFactory._build_manager()
+        for job in job_manager._get_all():
+            if job.submit_entity_id == self.id and job.status == Status.PAUSED:
+                job.resumed()
+                job_manager._update(job)
+
     def can_duplicate(self) -> ReasonCollection:
         """Indicate if a scenario can be duplicated.
 

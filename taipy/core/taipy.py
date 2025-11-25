@@ -265,6 +265,40 @@ def submit(
         )
     return None
 
+def pause_scenario(scenario: Union[Scenario, ScenarioId, str]) -> None:
+    """Pause a running scenario.
+
+    This function pauses all running jobs in the given scenario.
+
+    Arguments:
+        scenario (Union[Scenario^, ScenarioId^, str]): The scenario or scenario ID to pause.
+    """
+    if isinstance(scenario, str):
+        scenario = ScenarioId(scenario)
+    if isinstance(scenario, ScenarioId):
+        scenario = _ScenarioManagerFactory._build_manager()._get(scenario)
+    if isinstance(scenario, Scenario):
+        scenario.pause()
+    else:
+        raise ValueError(f"Invalid scenario: {scenario}")
+
+def resume_scenario(scenario: Union[Scenario, ScenarioId, str]) -> None:
+    """Resume a paused scenario.
+
+    This function resumes all paused jobs in the given scenario.
+
+    Arguments:
+        scenario (Union[Scenario^, ScenarioId^, str]): The scenario or scenario ID to resume.
+    """
+    if isinstance(scenario, str):
+        scenario = ScenarioId(scenario)
+    if isinstance(scenario, ScenarioId):
+        scenario = _ScenarioManagerFactory._build_manager()._get(scenario)
+    if isinstance(scenario, Scenario):
+        scenario.resume()
+    else:
+        raise ValueError(f"Invalid scenario: {scenario}")
+
 
 @overload
 def exists(entity_id: TaskId) -> ReasonCollection: ...

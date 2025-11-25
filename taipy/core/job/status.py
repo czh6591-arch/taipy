@@ -38,16 +38,18 @@ class Status(_ReprEnum):
 
     - `SKIPPED`: A `SKIPPED` job has not been executed because its outputs were already computed.
 
-    - `ABANDONED`: An `ABANDONED` job has not been executed because it depends on a job that could not complete (
+    - `ABANDONED`: An `ABANDONED` job has not been executed because it depends on a job that could not complete ( 
         cancelled, failed, or abandoned).
+    - `PAUSED`: A `PAUSED` job has been temporarily stopped during its execution and can be resumed later.
     """
 
     SUBMITTED = 1
     BLOCKED = 2
     PENDING = 3
     RUNNING = 4
-    CANCELED = 5
-    FAILED = 6
-    COMPLETED = 7
-    SKIPPED = 8
-    ABANDONED = 9
+    PAUSED = 5
+    CANCELED = 6
+    FAILED = 7
+    COMPLETED = 8
+    SKIPPED = 9
+    ABANDONED = 10

@@ -300,6 +300,16 @@ class Job(_Entity, _Labeled):
         self.status = Status.RUNNING
 
     @_run_callbacks
+    def paused(self) -> None:
+        """Set the status to _paused_ and notify subscribers."""
+        self.status = Status.PAUSED
+
+    @_run_callbacks
+    def resumed(self) -> None:
+        """Set the status to _running_ and notify subscribers."""
+        self.status = Status.RUNNING
+
+    @_run_callbacks
     def canceled(self) -> None:
         """Set the status to _canceled_ and notify subscribers."""
         self.status = Status.CANCELED
